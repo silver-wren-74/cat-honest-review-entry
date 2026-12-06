@@ -14,6 +14,12 @@ LINE = (
     "at 3am I sprint laps over his face till service improves."
 )
 
+# The gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 120
+# characters, not only white space. Fail loudly here instead of writing
+# an entry the sealed scorer would refuse.
+assert 1 <= len(LINE) <= 120, f"entry is {len(LINE)} characters, gate is 1-120"
+assert LINE.strip(), "entry must not be only white space"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
